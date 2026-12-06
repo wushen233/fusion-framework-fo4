@@ -7,6 +7,7 @@ if fusionframework_standalone then
     includes(os.getenv("COMMONLIBF4_DIR") or "lib/commonlibf4")
     set_project("fusion-framework-fo4")
     set_languages("c++23")
+    set_encodings("utf-8")
     set_warnings("allextra")
     add_rules("mode.debug", "mode.releasedbg")
     set_defaultmode("releasedbg")
