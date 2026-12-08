@@ -147,7 +147,9 @@ target("FusionFramework")
     add_files(path.join(fusionframework_root, "src/*.cpp"), path.join(fusionframework_root, "src/fixes/*.cpp"),
         path.join(fusionframework_root, "src/archives/*.cpp"), path.join(fusionframework_root, "src/tes/*.cpp"),
         path.join(fusionframework_root, "src/animation/*.cpp"), path.join(fusionframework_root, "src/music/*.cpp"),
-        path.join(fusionframework_root, "src/modelswap/*.cpp"), path.join(fusionframework_root, "src/loadscreens/*.cpp"))
+        path.join(fusionframework_root, "src/modelswap/*.cpp"), path.join(fusionframework_root, "src/loadscreens/*.cpp"),
+        path.join(fusionframework_root, "src/terrain/*.cpp"),
+        path.join(fusionframework_root, "src/origins/*.cpp"))
     add_files(path.join(fusionframework_root, "src/consumer/Hooks.cpp"),
         path.join(fusionframework_root, "src/consumer/Task.cpp"), path.join(fusionframework_root, "src/consumer/ActorValues.cpp"))
     for _, pattern in ipairs(fusionui_game_sources) do add_files(path.join(fusionui_root, pattern)) end
@@ -161,6 +163,7 @@ target("FusionFramework")
     add_installfiles(path.join(fusionui_root, "assets/fonts/*.ttf"), path.join(fusionui_root, "assets/fonts/*.otf"),
         path.join(fusionui_root, "assets/fonts/*.txt"), { prefixdir = "F4SE/Plugins/FusionUI/fonts" })
     add_installfiles(path.join(fusionui_root, "assets/translations/FusionFramework_*.txt"), { prefixdir = "F4SE/Plugins" })
+    add_installfiles(path.join(fusionframework_root, "FusionFramework.toml"), { prefixdir = "F4SE/Plugins" })
     for _, pack in ipairs({"fusion", "fo76", "fo4", "skyrim", "starfield", "fo3", "fnv", "map"}) do
         add_installfiles(path.join(fusionui_root, "assets/icons/" .. pack .. ".json"), path.join(fusionui_root, "assets/icons/" .. pack .. ".dds"),
             { prefixdir = "F4SE/Plugins/FusionUI/icons" })
@@ -207,6 +210,12 @@ function fusionframework_use_config()
     add_includedirs(path.join(fusionframework_root, "include"))
     add_files(path.join(fusionframework_root, "src/Config.cpp"), path.join(fusionframework_root, "src/ConfigStore.cpp"))
     add_packages("toml11")
+end
+
+function fusionframework_use_denseland_core()
+    add_includedirs(path.join(fusionframework_root, "src/terrain"))
+    add_files(path.join(fusionframework_root, "src/terrain/DenseLandCore.cpp"))
+    add_packages("libdeflate")
 end
 
 function fusionframework_use_pure()

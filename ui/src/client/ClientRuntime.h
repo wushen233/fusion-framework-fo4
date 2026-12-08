@@ -26,6 +26,7 @@ namespace fusionui::client {
         void FocusChanged(bool focused);
         [[nodiscard]] const std::string& Name() const { return name_; }
         [[nodiscard]] ImGuiContext* Context() const { return context_; }
+        [[nodiscard]] const std::optional<std::pair<ImVec2, ImVec2>>& PointerClaim() const { return claim_; }
 
     private:
         FrameContext Context(const FUSIONUI_Frame& frame) const;
@@ -46,5 +47,6 @@ namespace fusionui::client {
         bool backCancels_{};
         std::vector<FUSIONUI_Event> keyboardEvents_;
         std::vector<FUSIONUI_Event> events_;
+        std::optional<std::pair<ImVec2, ImVec2>> claim_;
     };
 }
